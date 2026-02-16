@@ -7,8 +7,8 @@ import org.springframework.context.annotation.Primary;
 @Configuration
 public class ApplConfig {
 
-//  @Bean
-//  public PaymentService pay(){
-//    return new PaymentService();
-//  }
+  @Bean
+  public PaymentService pay() {
+    return new PaymentService();
+  }
 }
