@@ -1,21 +1,30 @@
 package com.vinaykalagi93.FirstSpring;
 
+import com.vinaykalagi93.FirstSpring.Imp2.CakeBaker;
+import com.vinaykalagi93.FirstSpring.Impl.EmailNotificationService;
+import com.vinaykalagi93.FirstSpring.Impl.SmsNotificationService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+
+import java.util.HashMap;
+import java.util.Map;
 
 @SpringBootApplication
 public class FirstSpringApplication implements CommandLineRunner {
 
-    @Autowired
-    PaymentService payObject;
-	public static void main(String[] args) {
+  @Autowired
+  private CakeBaker cake;
+
+  public static void main(String[] args) {
 		SpringApplication.run(FirstSpringApplication.class, args);
 	}
     @Override
     public void run(String... args) throws Exception{
-      payObject.pay();
+      cake.bakeCake();
     }
 
 }
